@@ -1,4 +1,4 @@
-name: Build Flutter iOS App
+name: Build Flutter iOS App (Unsigned)
 
 on:
   push:
@@ -16,12 +16,12 @@ jobs:
     - name: Set up Flutter
       uses: subosito/flutter-action@v2
       with:
-        flutter-version: '3.13.0'   # use the Flutter version you need
+        flutter-version: '3.35.5'  # match your Flutter version
 
-    - name: Get dependencies
+    - name: Install dependencies
       run: flutter pub get
 
-    - name: Build iOS app (no code signing)
+    - name: Build unsigned iOS app
       run: flutter build ios --release --no-codesign
 
     - name: Upload Runner.app artifact
