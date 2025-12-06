@@ -21,11 +21,17 @@ jobs:
     - name: Install dependencies
       run: flutter pub get
 
-    - name: Build unsigned iOS app
+    - name: Build iOS release
       run: flutter build ios --release --no-codesign
 
-    - name: Upload Runner.app artifact
+    - name: Create IPA
+      run: |
+        mkdir -p Payload
+        cp -R build/ios/iphoneos/Runner.app Payload/
+        zip -r app.ipa Payload
+
+    - name: Upload IPA Artifact
       uses: actions/upload-artifact@v4
       with:
-        name: ios-app
-        path: build/ios/iphoneos/Runner.app
+        name: iOS-IPA
+        path: app.ipa
